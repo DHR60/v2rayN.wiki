@@ -9,7 +9,7 @@
 
 - `guiNDB.db`：配置文件等大数据存储数据库，请不要修改
 - `guiNConfig.json`：参数存储文件，json 格式，修改此文件时要先退出本 App，修改保存后再运行
-- `pac.txt`：`Windows `系统代理脚本，可以修改，修改前请先 Google 文档格式
+- `pac.txt`：`Windows`系统代理脚本，可以修改，修改前请先 Google 文档格式
 - `Mixin.yaml`：此文件是`mihomo`的 Mixin 文件，可以修改，前提是要理解文档格式 
 - 其他以 GUID 为文件名的文件：这些是自定义配置文件，可以修改，请从 App 中打开编辑
 
@@ -25,6 +25,7 @@
 * `Mux4RayItem`：Xray-core 参数，[文档说明](https://xtls.github.io/config/outbound.html#muxobject)
 * `Mux4SboxItem`：sing-box-core 参数，[文档说明](https://sing-box.sagernet.org/zh/configuration/shared/multiplex/)
 * `Fragment4RayItem`：Xray-core 参数，[文档说明](https://xtls.github.io/config/outbounds/freedom.html)
+* `HappyEyeballs4RayItem`：Xray-core 参数，[文档说明](https://xtls.github.io/config/transports/sockopt.html#happyeyeballsobject)
 * `GuiItem -> EnableLog`：本 App 的开启日志开关，默认是`true`，可改为 `false`
 * `ClashUIItem -> EnableMixinContent`：是否启用 Clash 系 Mixin 功能，默认是 `false`，可改为 `true`
 * `HysteriaItem -> HopInterval`：端口跳跃间隔，单位秒

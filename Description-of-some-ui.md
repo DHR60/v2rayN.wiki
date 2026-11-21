@@ -12,10 +12,11 @@
 3. 检查是否 SIP008 的分享内容，如果是则按新增 Shadowsocks 配置逻辑处理，否继续往下
 4. 检查是否为 WireGuard 的配置内容，如果是则按新增 WireGuard 配置逻辑处理，否继续往下
 5. 检查是否 v2rayN 内部分享链接，如果是则按新增混合配置逻辑处理，否继续往下
-6. 检查是否 sing-box 或 v2ray 的多个自定义配置，如果是则按新增自定义配置逻辑处理，否继续往下
-7. 检查是否 sing-box 或 v2ray 的单个自定义配置，如果是则按新增自定义配置逻辑处理，否继续往下
-8. 检查是否 Clash 或 Hysteria 的自定义配置，如果是则按新增自定义配置逻辑处理，否继续往下
-9. 如果无法解析成功，则弹出错误提示，提示用户检查分享链接是否正确。
+6. 检查订阅分组是否配置了自定义配置核心，如果有则按新增自定义配置逻辑处理，否继续往下
+7. 检查是否 sing-box 或 v2ray 的自定义配置，如果是则按新增自定义配置逻辑处理，否继续往下
+8. 检查是否 sing-box 或 v2ray 的纯出站配置，如果是则按新增自定义出站配置逻辑处理，否继续往下
+9. 检查是否 Clash 或 Hysteria 的自定义配置，如果是则按新增自定义配置逻辑处理，否继续往下
+10. 如果无法解析成功，则弹出错误提示，提示用户检查分享链接是否正确。
 
 ### 添加自定义配置配置文件
 
@@ -55,6 +56,10 @@
 
 [前置代理和落地代理说明](Description-of-proxy-chain.md)
 
+> 自定义配置核心
+
+当设置此值后，更新订阅时，如果订阅内容解析后是自定义配置，则会把订阅内容解析为该核心自定义配置。
+
 > 自定义配置的Socks端口
 
 当设置此值后，更新订阅时，如果订阅内容解析后是自定义配置，则会把此值填入 Socks 端口项中。
@@ -89,7 +94,7 @@
 > 仅限路由 (routeOnly)
 
 用于避免 DNS 劫持/污染，同时解决 L3/L4 目标传递。
-sing-box 核心中强制开启。
+sing-box 核心中固定开启。
 
 如果 DNS 可信建议开启，关闭此选项将导致 tor, REALITY, ech 等 fake sni 协议和服务无法使用。
 
@@ -132,6 +137,7 @@ Windows 版本的托盘菜单可以切换配置文件，当你的分组中配置
 > 根证书提供者
 
 用于 v2rayN 更新和获取证书时证书验证。避免系统内已有恶意根证书导致请求被中间人攻击。默认为 `system`；使用 `system` 时将使用系统内的根证书列表，使用 `mozilla` 时将使用 Mozilla 的根证书列表，使用 `chrome` 时将使用 Chrome 的根证书列表。
+**注意，使用 `mozilla` 或 `chrome` 时，证书吊销机制将失效，可能会导致中间人攻击，请自行权衡。**
 
 > UDP 测试地址
 
@@ -195,8 +201,8 @@ ICMP 路由策略，默认 `rule`，仅 sing-box 核心支持，Xray 核心不�
 
 > 证书指纹 (SHA-256)
 
-填写证书的 SHA-256 指纹值，多个值用波浪线 `~` 隔开。
-仅支持 Xray 内核。**sing-box 内核将直接忽略此项设置**，因为 sing-box 内核不支持证书指纹验证， sing-box 内核仅支持已被广泛弃用的 `HPKP` 证书公钥验证。
+填写证书的 SHA-256 指纹值，多个值用逗号 `,` 隔开。
+仅支持 Xray 内核。**sing-box 1.14 及更低版本将直接忽略此项设置**
 
 > 完整证书（链），PEM 格式
 
@@ -217,7 +223,7 @@ v2rayN 会验证获取到的证书链是否可信任，避免获取证书时获�
 
 > 策略组
 
-策略组支持 Xray 和 sing-box 两个内核，Xray 支持四种策略组类型，sing-box 支持一种策略组类型。
+策略组支持 Xray 和 sing-box 两个内核。
 Xray 支持策略组类型：`最稳定`，`最低延迟`，`负载均衡`，`随机`。
 sing-box 支持策略组类型：`最低延迟`。
 
@@ -243,9 +249,13 @@ sing-box 支持策略组类型：`最低延迟`。
 
 以实际流量流向排序，而非数据封包顺序，即：第一个节点为前置代理，最后一个节点为落地代理。
 
+> 自定义出站
+
+自定义出站功能允许用户创建自己的出站配置，可以用于实现特定的网络需求。
+
 ### Core 类型设置
 
-在启动 Core 时，先判断当前配置文件配置中的 Core 类型；前面为空时检查Core 类型设置中的 Core 类型。
+在启动 Core 时，先判断当前配置文件配置中的 Core 类型；配置文件为空时检查 `Core 类型设置` 中的 Core 类型。
 
 
 ### 路由设置
@@ -310,8 +320,7 @@ sing-box 内核中，远程 DNS 负责路由匹配解析和代理目标域名解
 
 > Bootstrap DNS
 
-Bootstrap DNS 必须设置为 IP 地址形式的 DNS 服务器地址，多个地址用逗号隔开。
-如果`直连 DNS`或`远程 DNS`中使用了域名地址，则需要设置 `Bootstrap DNS`，用于在解析这些域名地址时使用。
+用于解析直连 DNS 和远程 DNS 中的域名地址，必须设置为 IP 地址形式的 DNS 服务器地址，多个地址用逗号隔开。
 
 > 直连目标解析策略
 
@@ -330,17 +339,21 @@ sing-box 内核中，`UseIPv4` 和 `UseIPv4v6` 对应 `prefer_ipv4`，同理 `Us
 
 DNS 回退（failover）默认是串行的，启用并行查询后，会预先向所有被选中的 DNS 服务器异步发起查询，并执行“动态分组，组内竞速，组间回退”的策略。
 
-仅支持 Xray 内核。
-
-具体行为请参考[官方文档](https://xtls.github.io/config/dns.html#dnsobject)。
+具体行为请参考[Xray 官方文档](https://xtls.github.io/config/dns.html#dnsobject)，[sing-box 官方文档](https://sing-box.sagernet.org/configuration/dns/rule_action/#race)
 
 > 乐观缓存
 
 启用后，即使 DNS 查询结果缓存已过期，仍然会被使用，直到新的查询结果返回，以减少 DNS 查询延迟。
 
-仅支持 Xray 内核。
+具体行为请参考[Xray 官方文档](https://xtls.github.io/config/dns.html#dnsobject)，[sing-box 官方文档](https://sing-box.sagernet.org/configuration/dns/#optimistic)。
 
-具体行为请参考[官方文档](https://xtls.github.io/config/dns.html#dnsobject)。
+> 启用 Happy Eyeballs
+
+启用后将同时尝试 IPv4 和 IPv6 连接，并自动选择更快可用的路径。
+只影响 Xray 内核的开关。
+
+Xray 内核中，将作用于直连和连接到代理节点的连接，注意需配合 UseIP 策略使用。
+sing-box 内核中固定开启，必要条件之一是到达出站时仍为域名目标，行为复杂这里不再赘述，具体请参考 [sing-box DialContext 代码](https://github.com/SagerNet/sing-box/blob/039d829d20c7bfb963dd73113afa9f2d1f080a70/common/dialer/resolve.go#L96-L114)。
 
 #### DNS 进阶设置
 
@@ -358,7 +371,9 @@ hosts 文件路径： `C:\Windows\System32\drivers\etc\hosts` 和 `C:\Windows\Sy
 
 开启后，DNS 解析结果将使用 FakeIP 模式，FakeIP 模式会把域名解析成一个特定范围内的 IP 地址，从而实现对域名的劫持和分流。
 
-仅支持 sing-box 内核，且仅在 Tun 模式下有效。
+> IPv6 FakeIP
+
+同上，将返回 IPv6 FakeIP 地址。
 
 > 阻止 SVCB 和 HTTPS 查询
 
@@ -367,12 +382,16 @@ hosts 文件路径： `C:\Windows\System32\drivers\etc\hosts` 和 `C:\Windows\Sy
 1. ECH (Encrypted Client Hello) 功能可能导致域名分流失效。
 2. 代理 HTTP/3 协议可能导致增大延迟，具体行为请自行查询相关资料。
 
-仅支持 sing-box 内核，且仅在 Tun 模式下有效。
+Xray 内核固定开启。
+
+> 阻止 AAAA 查询
+
+开启后，会屏蔽 AAAA 查询，阻止 IPv6 解析。
 
 > 校验相应地区域名 IP
 
 开启后，会校验 DNS 解析结果是否符合相应地区的 IP 范围。
-如当配置为 geoip:cn 时，会对 geosite:cn 和 geosite:xxx@cn 等域名解析结果进行校验，确保解析结果符合中国大陆的 IP 范围。
+如当配置为 geoip:cn 时，会对 geosite:cn 和 geosite:xxx@cn 等域名解析结果进行校验，如果不符合则使用远程 DNS 进行解析，确保解析结果尽量符合中国大陆的 IP 范围。
 
 > DNS Hosts
 
@@ -387,6 +406,8 @@ keyword:example.com #0
 ```
 
 添加后，DNS 解析时会优先使用这些映射关系。
+
+sing-box 内核中不一定生效。
 
 #### 自定义 DNS
 
@@ -443,7 +464,6 @@ v2rayN 默认的 Geo 文件来源 / ruleset 文件来源 / 路由规则集来源
 
 ### 检查更新
 
-因为是从 Github 上下载，所以会强制通过代理更新；如果更新失败可以更换活动配置文件试一试。当然有时候没有代理也可能会更新成功，比较玄幻。
 Github API 接口有调用限制，如果你在短时间内更新了很多次，可能会被限制，可以等几个小时后或更换活动配置文件后重试。
 在检查更新进行中时，弹出窗口可以关闭，更行进程会在后台运行。更新 v2rayN 时，因为应用不能自己更新自己，需要启动另外的应用来完成，在非 Windows 系统可能看不到更新的进度，请等待 30 秒左右的时间，如果没有重启请手动重启。
 **注：`6.10`-`7.23.2` 之间所有的版本，检查更新存在安全问题，可能被中间人攻击，请确保代理节点可行或手动替换更新。**

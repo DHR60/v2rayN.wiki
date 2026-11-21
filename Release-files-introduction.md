@@ -1,4 +1,4 @@
-## 发布文件介绍 (v7.x)
+## 发布文件介绍 (v8.x)
 
 ### 通用说明
 
@@ -16,6 +16,7 @@
 
 - `v2rayN-windows-64.zip`  WPF实现的界面
 - `v2rayN-windows-64-desktop.zip` Avalonia UI 实现的界面
+- `v2rayN-windows-64-desktop-aot.zip` Avalonia UI 实现的界面（AOT 编译）
 - 其他 Core 你可以从 [这里](https://github.com/2dust/v2rayN-core-bin/blob/master/v2rayN-windows-64-other-bins.zip) 下载后放入 bin 文件夹
 
 #### Windows arm64
@@ -23,6 +24,7 @@
 - [在 Windows arm64 下能使用吗？](https://github.com/2dust/v2rayN/wiki/Faq#%E5%9C%A8-windows-arm64-%E4%B8%8B%E8%83%BD%E4%BD%BF%E7%94%A8%E5%90%97)
 - `v2rayN-windows-arm64.zip` WPF实现的界面
 - `v2rayN-windows-arm64-desktop.zip` Avalonia UI 实现的界面
+- `v2rayN-windows-arm64-desktop-aot.zip` Avalonia UI 实现的界面（AOT 编译）
 
 ### Linux
 

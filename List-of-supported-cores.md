@@ -15,9 +15,9 @@
 
 ### Others 其他
 
-- hysteria2 core [https://github.com/apernet/hysteria/releases](https://github.com/apernet/hysteria/releases)
+- hysteria2 core [https://github.com/HyNetworks/hysteria/releases](https://github.com/HyNetworks/hysteria/releases)
 - naiveproxy core [https://github.com/klzgrad/naiveproxy/releases](https://github.com/klzgrad/naiveproxy/releases)
-- tuic core [https://github.com/EAimTY/tuic/releases](https://github.com/EAimTY/tuic/releases)
+- tuic core [https://github.com/tuic-protocol/tuic/releases](https://github.com/tuic-protocol/tuic/releases)
 - juicity core [https://github.com/juicity/juicity/releases](https://github.com/juicity/juicity/releases)
 - brook core [https://github.com/txthinking/brook/releases](https://github.com/txthinking/brook/releases)
 - overtls core [https://github.com/ShadowsocksR-Live/overtls/releases](https://github.com/ShadowsocksR-Live/overtls/releases)
